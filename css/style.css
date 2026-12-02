@@ -114,6 +114,21 @@ footer a:hover,
     margin: 0 auto;
 }
 
+#about .text-presentation {
+    color: var(--darkcolor);
+}
+
+@media (max-width: 700px) {
+    .about-layout {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 20px;
+    }
+
+    #about .name {
+        font-size: clamp(2rem, 8vw, 3rem);
+    }
+}
+
 .text-presentation p {
     margin: 0 0 18px;
 }
@@ -204,15 +219,63 @@ h2 {
     gap: 10px;
 }
 
+.skills,
+.projets {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 16px;
+    margin-top: 18px;
+}
+
+.skills .cases,
+.projets .cases {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    min-height: 210px;
+    padding: 24px;
+    border: 1px solid #D7C2E8;
+    border-top: 4px solid var(--accentcolor2);
+    border-radius: 14px;
+    background: linear-gradient(160deg, #FFFFFF, #F8F2FF);
+    box-shadow: 0 6px 16px #2B13301A;
+    line-height: 1.55;
+    text-align: center;
+}
+
+.skills .cases span,
+.projets .cases span {
+    color: var(--accentcolor1);
+    font-size: 1.15rem;
+    font-weight: 700;
+}
+
+.skills .cases:hover,
+.projets .cases:hover {
+    border-color: var(--accentcolor2);
+    box-shadow: 0 12px 24px #A407C433;
+}
+
 .logo-comp {
     align-items: center;
     justify-content: center;
     display: flex;
-    gap: 60px;
+    flex-wrap: wrap;
+    gap: 16px;
 }
 
 .logo-competences {
-    width: 18%;
+    width: 42px;
+    height: 42px;
+    object-fit: contain;
+}
+
+.projets .logo-partenaire {
+    width: min(100%, 340px);
+    max-width: 100%;
+    max-height: 160px;
 }
 
 .cases {
