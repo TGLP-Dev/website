@@ -478,56 +478,86 @@ h2 {
     object-fit: cover;
 }
 
-/* Conteneur principal qui cache ce qui dépasse */
 .slider-container {
-    width: 100%;
-    max-width: 1000px;
-    margin: 0 auto; /* <-- Ajoutez cette ligne pour centrer horizontalement */
+    width: min(100%, 1100px);
+    margin: 0 auto;
+    padding: 8px 0 20px;
     overflow: hidden;
-    position: relative;
-    padding: 20px 0;
 }
 
-/* Piste contenant toutes les images */
 .slider-track {
     display: flex;
-    gap: 30px;
     width: max-content;
-    /* Animation de défilement continu */
-    animation: defilement 15s linear infinite;
+    animation: partner-scroll 28s linear infinite;
 }
 
-/* Style des images */
+.partner-group {
+    display: flex;
+    flex: 0 0 auto;
+    gap: 16px;
+    padding-right: 16px;
+}
+
+.slider-container:hover .slider-track {
+    animation-play-state: paused;
+}
+
 .slider-track img {
-    width: 300px;
-    height: 200px;
-    object-fit: cover;
-    border-radius: 10px;
-    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+    box-sizing: border-box;
+    display: block;
+    flex: 0 0 clamp(150px, 20vw, 220px);
+    width: clamp(150px, 20vw, 220px);
+    height: 130px;
+    padding: 22px;
+    object-fit: contain;
+    background: #FFFFFF;
+    border: 1px solid #E5D9ED;
+    border-radius: 14px;
+    box-shadow: 0 6px 18px #2B133014;
+    transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
 }
 
 .slider-track img:hover {
-    width: 350px;
-    height: 250px;
-    object-fit: cover;
-    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    transform: translateY(-4px);
+    border-color: var(--accentcolor2);
+    box-shadow: 0 12px 24px #A407C426;
 }
 
-/* Animation : déplace la piste de la moitié de sa largeur totale */
-@keyframes defilement {
-    0% {
-        transform: translateX(0);
-    }
-    100% {
-        /* Note : avec un gap de 30px, la moitié exacte est -15px */
-        transform: translateX(calc(-50% - 15px)); 
+@keyframes partner-scroll {
+    to {
+        transform: translateX(-50%);
     }
 }
 
+@media (prefers-reduced-motion: reduce) {
+    .slider-container {
+        overflow: visible;
+    }
+
+    .slider-track {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+        width: 100%;
+        animation: none;
+    }
+
+    .partner-group {
+        display: contents;
+    }
+
+    .partner-group[aria-hidden="true"] {
+        display: none;
+    }
+
+    .slider-track img {
+        width: 100%;
+        min-width: 0;
+    }
+}
 
 /* Contact */
 .contact-link {
-    display: inline-block;
+    display: flex;
     text-align: center;
     margin: 2rem;
     color: var(--darkcolor);
@@ -537,6 +567,7 @@ h2 {
     border: 2px solid var(--darkcolor);
     border-radius: 8px;
     transition: all 0.3s ease;
+    gap: 10px;
 }
 
 .contact-form {
@@ -602,29 +633,6 @@ h2 {
 .divcontact a {
     text-decoration: none;
     color: var(--text);
-}
-
-.contact-link-item {
-    display: inline-flex;
-    align-items: center;
-    justify-content: flex-start;
-    gap: 0.9rem;
-    width: 100%;
-    min-height: 40px;
-    padding: 8px 10px;
-    border-radius: 10px;
-    background: #15213F;
-    border: 1px solid var(--text);
-    color: #FFFFFF;
-    font-size: 15px;
-    font-weight: 600;
-    text-decoration: none;
-}
-
-.contact-link-item:hover {
-    transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
-    transform: translateY(-3px);
-    box-shadow: 0 16px 30px #000000;
 }
 
 .contact-icon {
@@ -722,11 +730,11 @@ html {
   border-radius: 8px;
   font-weight: 600;
   transition: all 0.3s ease;
-  display: flex;
+  display:flex;
   align-items: center;
   justify-content: center;
   width: fit-content;
-  margin: 0 auto;
+  margin: 2rem auto;
 }
 
 .contact-link:hover {
@@ -902,4 +910,20 @@ p {
 
 .contact-page footer {
     margin-top: 24px;
+}
+
+.organigrame {
+    display: block;
+    width: 100%;
+    max-width: 500px;
+    height: auto;
+    object-fit: contain;
+    margin: 0 auto;
+}
+
+.title-p {
+    margin: 0;
+    color: var(--darkcolor);
+    text-align: center;
+    font-size: clamp(1.5rem, 4vw, 2rem);
 }

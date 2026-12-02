@@ -26,3 +26,6 @@ Afin d’éviter tous les conflits, séparez-vous le travail.
 
 1 personne par fichier HTML  
 1 personne dans le projet travaille sur le fichier CSS 
+
+
+https://thispersondoesnotexist.com/
