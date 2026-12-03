@@ -746,6 +746,17 @@ p {
     font-size: 1.3rem;
 }
 
+.contact-actions {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+}
+
+.contact-actions .contact-link {
+    margin: 2rem 0;
+}
+
 /* Page Contact */
 .contact-page {
     min-height: 100vh;
