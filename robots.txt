@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://tglp-dev.github.io/website/index.html/sitemap.xml
