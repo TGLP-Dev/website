@@ -2,8 +2,10 @@
 
 ## Technologies
 - HTML5 pour la structure et le contenu des pages
-- CSS3 pour la mise en page, les couleurs, les animations et l'adaptation aux différentes tailles d'écran
-- Images WebP
+- CSS3 pour la mise en page responsive, les couleurs et les animations
+- JavaScript pour l'animation des particules et le bouton de retour en haut
+- Images WebP et icônes
+- Bibliothèque particles.js chargée depuis jsDelivr et formulaire de contact hébergé par Formspree
 
 ## Structure du projet
 
@@ -80,10 +82,10 @@ website/
 - Modifier `index.html` pour changer la page d'accueil.
 - Modifier les pages dans `html/` pour mettre à jour les différentes pages.
 - Modifier `css/style.css` pour changer le style et la mise en page responsive.
-- Placer les images et les icônes dans `assets/img/`.
+- Placer les images dans `assets/images/` et les logos ou icônes dans `assets/logo/`.
 
 Les pages secondaires partagent la feuille de style `css/style.css`.
 
 ## Licence
 
-Ce projet est distribué sous licence MIT. Voir le fichier [LICENSE](LICENSE.txt).
+Ce projet est distribué sous licence MIT. Voir le fichier [LICENSE](LICENSE).
