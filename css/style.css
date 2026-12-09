@@ -112,12 +112,10 @@ footer a:hover {
 }
 
 .about-layout {
-    /* La colonne de texte reste plus large que celle des domaines. */
     display: grid;
-    grid-template-columns: minmax(0, 1.4fr) minmax(220px, 0.6fr);
+    grid-template-columns: minmax(0, 1fr);
     align-items: center;
-    gap: 40px;
-    max-width: 1050px;
+    max-width: 850px;
     margin: 0 auto;
 }
 
@@ -174,6 +172,7 @@ h2 {
 
 /* Les cartes passent automatiquement sur une nouvelle colonne sur petit écran. */
 .skills,
+.prestations,
 .projets {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
@@ -183,6 +182,7 @@ h2 {
 }
 
 .skills .cases,
+.prestations .cases,
 .projets .cases {
     display: flex;
     flex-direction: column;
@@ -201,6 +201,7 @@ h2 {
 }
 
 .skills .cases span,
+.prestations .cases span,
 .projets .cases span {
     color: var(--accentcolor1);
     font-size: 1.15rem;
@@ -208,6 +209,7 @@ h2 {
 }
 
 .skills .cases:hover,
+.prestations .cases:hover,
 .projets .cases:hover {
     border-color: var(--accentcolor2);
     box-shadow: 0 12px 24px var(--accentcolor1);
